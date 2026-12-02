@@ -138,9 +138,6 @@
     <!-- Top Application Window Bar -->
     <header class="bg-winblue text-white flex items-center justify-between px-3 py-1 text-xs select-none shadow-sm">
         <div class="flex items-center space-x-2 font-bold tracking-wide">
-            <a href="https://capacitacion3vesmartin-ves.github.io/campuscapacitacion/" class="bg-white/10 hover:bg-white/25 border border-white/40 text-white px-2.5 py-0.5 rounded font-semibold flex items-center space-x-1.5 mr-2 no-underline" title="Volver al Campus">
-                <i class="fa-solid fa-arrow-left"></i><span>Volver al Campus</span>
-            </a>
             <i class="fa-solid fa-shapes text-amber-400"></i>
             <span>Optiplanning v4.2 - [Optimizador de Corte de Tableros]</span>
         </div>
@@ -294,7 +291,6 @@
                             <th class="p-2 border-r border-gray-300 w-20 text-center" title="Tapacanto Derecho">M. Der</th>
                             <th class="p-2 border-r border-gray-300 min-w-[160px]">I Descripción</th>
                             <th class="p-2 border-r border-gray-300 min-w-[120px]">II Descripción</th>
-                            <th class="p-2 w-12 text-center">Acción</th>
                         </tr>
                     </thead>
                     <tbody id="pieces-table-body" class="divide-y divide-gray-200 font-mono">
@@ -349,7 +345,7 @@
                             <label for="board-width" class="block text-xs font-semibold text-gray-600 mb-1">
                                 Anchura Nominal (Eje Y) [mm]:
                             </label>
-                            <input type="number" id="board-width" value="1830" min="500" max="6000" class="w-full border border-gray-300 p-2 rounded text-sm font-bold text-blue-900 focus:ring-2 focus:ring-blue-500">
+                            <input type="number" id="board-width" value="2140" min="500" max="6000" class="w-full border border-gray-300 p-2 rounded text-sm font-bold text-blue-900 focus:ring-2 focus:ring-blue-500">
                             <p class="text-[11px] text-gray-500 mt-0.5">Dimensión estándar (ej: 1830 mm, 2140 mm, 1520 mm)</p>
                         </div>
 
@@ -357,7 +353,7 @@
                             <label for="board-trim" class="block text-xs font-semibold text-gray-600 mb-1">
                                 Refilo de Perímetro / Limpieza de Borde [mm]:
                             </label>
-                            <input type="number" id="board-trim" value="10" min="0" max="100" class="w-full border border-gray-300 p-2 rounded text-sm font-semibold text-gray-800">
+                            <input type="number" id="board-trim" value="15" min="0" max="100" class="w-full border border-gray-300 p-2 rounded text-sm font-semibold text-gray-800">
                             <p class="text-[11px] text-gray-500 mt-0.5">Margen descartado en cada lado para sanear cantos dañados.</p>
                         </div>
                     </div>
@@ -404,7 +400,7 @@
                 <div class="border-t border-gray-200 pt-4 flex items-center justify-between">
                     <div class="text-xs text-gray-600">
                         <span class="font-bold mr-2">Tamaños Populares:</span>
-                        <button onclick="setBoardPreset(2440, 1830)" class="px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded text-gray-800 mr-1 font-mono">2440 × 1830 mm</button>
+                        <button onclick="setBoardPreset(2440, 2140)" class="px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded text-gray-800 mr-1 font-mono">2440 × 2140 mm</button>
                         <button onclick="setBoardPreset(2750, 1830)" class="px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded text-gray-800 mr-1 font-mono">2750 × 1830 mm</button>
                         <button onclick="setBoardPreset(2440, 1220)" class="px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded text-gray-800 font-mono">2440 × 1220 mm</button>
                     </div>
@@ -497,16 +493,20 @@
             <div class="bg-[#12161c] border-t border-slate-800 px-4 py-1.5 flex flex-wrap items-center justify-between text-xs text-slate-400 select-none">
                 <div class="flex items-center space-x-4">
                     <div class="flex items-center space-x-1.5">
-                        <span class="w-3.5 h-3.5 rounded-sm bg-[#0b1a8f] border border-gray-300 inline-block"></span>
-                        <span class="text-slate-300">Pieza de Corte</span>
+                        <span class="w-3.5 h-3.5 rounded-sm bg-blue-600 border border-blue-400 inline-block"></span>
+                        <span class="text-slate-300">Pieza Azul (~80%)</span>
                     </div>
                     <div class="flex items-center space-x-1.5">
-                        <span class="w-3.5 h-3.5 rounded-sm bg-[#1b8a1b] border border-gray-300 inline-block"></span>
-                        <span class="text-slate-300">Retazo Aprovechable</span>
+                        <span class="w-3.5 h-3.5 rounded-sm bg-emerald-600 border border-emerald-400 inline-block"></span>
+                        <span class="text-slate-300">Pieza Verde (~20%)</span>
                     </div>
                     <div class="flex items-center space-x-1.5">
-                        <span class="w-3.5 h-3.5 rounded-sm bg-[#8a8d92] border border-slate-500 inline-block"></span>
-                        <span class="text-slate-400">Merma / Desperdicio</span>
+                        <span class="w-3.5 h-3.5 rounded-sm bg-black border border-white inline-block"></span>
+                        <span class="text-slate-300">Retazo Grande (Malla Blanca)</span>
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <span class="w-3.5 h-3.5 rounded-sm bg-black border border-gray-600 inline-block"></span>
+                        <span class="text-slate-400">Desperdicio (Rayado Diagonal)</span>
                     </div>
                 </div>
                 <div class="text-[11px] text-slate-500 flex items-center space-x-3">
@@ -545,7 +545,7 @@
                     <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
                         <div class="text-xs text-gray-500 font-semibold">Total Tableros</div>
                         <div id="rep-kpi-boards" class="text-2xl font-bold text-slate-800 mt-1">0</div>
-                        <div class="text-[11px] text-gray-400 mt-0.5" id="rep-kpi-board-dim">2440 × 1830 mm</div>
+                        <div class="text-[11px] text-gray-400 mt-0.5" id="rep-kpi-board-dim">2440 × 2140 mm</div>
                     </div>
                     <div class="bg-white p-4 rounded-lg border border-blue-200 shadow-sm">
                         <div class="text-xs text-blue-600 font-semibold">Aprovechamiento Promedio</div>
@@ -611,8 +611,8 @@
                     Optiplanning es un software interactivo de optimización de corte guillotina 2D para tableros de melamina, madera, MDF y triplay.
                 </p>
                 <ul class="list-disc list-inside space-y-1 text-gray-600 bg-gray-50 p-2.5 rounded border border-gray-200">
-                    <li>Algoritmo Heurístico de Corte Guillotina 2D.</li>
-                    <li>Soporte de Veta / Sentido de Fibra (0, 1, 2).</li>
+                    <li>Algoritmo Heurístico Avanzado de Corte Guillotina 2D.</li>
+                    <li>Soporte Estricto de Veta / Sentido de Fibra (0, 1, 2).</li>
                     <li>Cálculo exacto de kerf de sierra y refilo exterior.</li>
                     <li>Identificación gráfica de Retazos Reutilizables.</li>
                 </ul>
@@ -636,8 +636,8 @@
         
         let boardSettings = {
             length: 2440,
-            width: 1830,
-            trim: 10,
+            width: 2140,
+            trim: 15,
             kerf: 5.0,
             material: 'Melamina Roble / Madera 18mm',
             stockQty: 50
@@ -748,8 +748,6 @@
            INTERACTIVE SPREADSHEET TABLE (INSERIR / MODIFICAR)
            ========================================================================== */
 
-        // Enter avanza al siguiente campo editable dentro de la tabla.
-        // En cantos: D = DELGADO, G = GRUESO, y '-' conserva sin canto.
         function normalizeEdgeValue(value) {
             const v = String(value ?? '').trim().toUpperCase();
             if (v === 'D' || v === 'DE' || v === 'DELGADO') return 'DELGADO';
@@ -762,6 +760,7 @@
             const key = event.key.toUpperCase();
             if (key === 'D') {
                 event.preventDefault();
+                event.stopPropagation();
                 input.value = 'DELGADO';
                 updatePieceField(index, field, 'DELGADO');
                 moveToNextCell(input);
@@ -769,37 +768,55 @@
             }
             if (key === 'G') {
                 event.preventDefault();
+                event.stopPropagation();
                 input.value = 'GRUESO';
                 updatePieceField(index, field, 'GRUESO');
                 moveToNextCell(input);
-                return;
             }
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                input.value = normalizeEdgeValue(input.value);
-                updatePieceField(index, field, input.value);
-                moveToNextCell(input);
-            }
+            // Enter is handled centrally by handleTableEnter so it advances only once.
+        }
+
+        function focusAndSelect(element) {
+            if (!element) return;
+            element.focus();
+            if (typeof element.select === 'function') element.select();
         }
 
         function moveToNextCell(current) {
-            const fields = Array.from(document.querySelectorAll('#pieces-table input, #pieces-table select, #pieces-table button'))
+            // Traverse only editable cells; action buttons are not part of the keyboard flow.
+            const fields = Array.from(document.querySelectorAll('#pieces-table-body input, #pieces-table-body select'))
                 .filter(el => !el.disabled && el.offsetParent !== null);
             const idx = fields.indexOf(current);
-            if (idx >= 0 && idx < fields.length - 1) {
-                fields[idx + 1].focus();
-                if (fields[idx + 1].select) fields[idx + 1].select();
-            }
+            if (idx >= 0 && idx < fields.length - 1) focusAndSelect(fields[idx + 1]);
         }
 
         function handleTableEnter(event) {
             if (event.key !== 'Enter') return;
             const el = event.target;
-            if (!el.matches('#pieces-table input, #pieces-table select')) return;
+            if (!el.matches('#pieces-table-body input, #pieces-table-body select')) return;
             event.preventDefault();
-            if (el.tagName === 'INPUT' && el.type === 'text') {
+
+            const row = el.closest('tr');
+            const rows = Array.from(document.querySelectorAll('#pieces-table-body tr'));
+            const rowIndex = rows.indexOf(row);
+            const fieldName = el.dataset.field;
+
+            // Normalize only edge fields. Descriptions must remain ordinary text.
+            if (['edgeTop', 'edgeBot', 'edgeLeft', 'edgeRight'].includes(fieldName)) {
                 el.value = normalizeEdgeValue(el.value);
             }
+            if (fieldName && rowIndex >= 0) {
+                updatePieceField(rowIndex, fieldName, el.value);
+            }
+
+            // Enter at Description II of the final row appends a new row and focuses Quantity.
+            if (fieldName === 'desc2' && rowIndex === rows.length - 1) {
+                addNewRow();
+                const lastRow = document.querySelector('#pieces-table-body tr:last-child');
+                focusAndSelect(lastRow?.querySelector('input, select'));
+                return;
+            }
+
             moveToNextCell(el);
         }
 
@@ -819,43 +836,38 @@
                 tr.innerHTML = `
                     <td class="p-1.5 border-r border-gray-200 text-center font-bold text-gray-400">${index + 1}</td>
                     <td class="p-1 border-r border-gray-200 text-center">
-                        <input type="number" min="1" max="999" value="${item.qty}" onchange="updatePieceField(${index}, 'qty', this.value)" class="w-full text-center border-0 bg-transparent focus:bg-amber-50 focus:ring-1 focus:ring-amber-500 font-bold text-blue-900">
+                        <input data-field="qty" type="number" min="1" max="999" value="${item.qty}" onchange="updatePieceField(${index}, 'qty', this.value)" class="w-full text-center border-0 bg-transparent focus:bg-amber-50 focus:ring-1 focus:ring-amber-500 font-bold text-blue-900">
                     </td>
                     <td class="p-1 border-r border-gray-200 text-center">
-                        <input type="number" min="1" max="10000" value="${item.length}" onchange="updatePieceField(${index}, 'length', this.value)" class="w-full text-center border-0 bg-transparent focus:bg-amber-50 focus:ring-1 focus:ring-amber-500 font-bold text-slate-800">
+                        <input data-field="length" type="number" min="1" max="10000" value="${item.length}" onchange="updatePieceField(${index}, 'length', this.value)" class="w-full text-center border-0 bg-transparent focus:bg-amber-50 focus:ring-1 focus:ring-amber-500 font-bold text-slate-800">
                     </td>
                     <td class="p-1 border-r border-gray-200 text-center">
-                        <input type="number" min="1" max="10000" value="${item.width}" onchange="updatePieceField(${index}, 'width', this.value)" class="w-full text-center border-0 bg-transparent focus:bg-amber-50 focus:ring-1 focus:ring-amber-500 font-bold text-slate-800">
+                        <input data-field="width" type="number" min="1" max="10000" value="${item.width}" onchange="updatePieceField(${index}, 'width', this.value)" class="w-full text-center border-0 bg-transparent focus:bg-amber-50 focus:ring-1 focus:ring-amber-500 font-bold text-slate-800">
                     </td>
                     <td class="p-1 border-r border-gray-200 text-center">
-                        <select onchange="updatePieceField(${index}, 'grain', this.value)" class="w-full border-0 bg-transparent focus:bg-amber-50 font-semibold text-xs text-center text-amber-900">
+                        <select data-field="grain" onchange="updatePieceField(${index}, 'grain', this.value)" class="w-full border-0 bg-transparent focus:bg-amber-50 font-semibold text-xs text-center text-amber-900">
                             <option value="0" ${item.grain == 0 ? 'selected' : ''}>0 - Sin Veta</option>
                             <option value="1" ${item.grain == 1 ? 'selected' : ''}>1 - Largura (X)</option>
                             <option value="2" ${item.grain == 2 ? 'selected' : ''}>2 - Anchura (Y)</option>
                         </select>
                     </td>
                     <td class="p-1 border-r border-gray-200 text-center">
-                        <input type="text" value="${item.edgeTop}" onkeydown="handleEdgeKey(event, ${index}, 'edgeTop', this)" onchange="updatePieceField(${index}, 'edgeTop', normalizeEdgeValue(this.value))" class="w-full text-center border-0 bg-transparent uppercase font-mono">
+                        <input data-field="edgeTop" type="text" value="${item.edgeTop}" onkeydown="handleEdgeKey(event, ${index}, 'edgeTop', this)" onchange="updatePieceField(${index}, 'edgeTop', normalizeEdgeValue(this.value))" class="w-full text-center border-0 bg-transparent uppercase font-mono">
                     </td>
                     <td class="p-1 border-r border-gray-200 text-center">
-                        <input type="text" value="${item.edgeBot}" onkeydown="handleEdgeKey(event, ${index}, 'edgeBot', this)" onchange="updatePieceField(${index}, 'edgeBot', normalizeEdgeValue(this.value))" class="w-full text-center border-0 bg-transparent uppercase font-mono">
+                        <input data-field="edgeBot" type="text" value="${item.edgeBot}" onkeydown="handleEdgeKey(event, ${index}, 'edgeBot', this)" onchange="updatePieceField(${index}, 'edgeBot', normalizeEdgeValue(this.value))" class="w-full text-center border-0 bg-transparent uppercase font-mono">
                     </td>
                     <td class="p-1 border-r border-gray-200 text-center">
-                        <input type="text" value="${item.edgeLeft}" onkeydown="handleEdgeKey(event, ${index}, 'edgeLeft', this)" onchange="updatePieceField(${index}, 'edgeLeft', normalizeEdgeValue(this.value))" class="w-full text-center border-0 bg-transparent uppercase font-mono">
+                        <input data-field="edgeLeft" type="text" value="${item.edgeLeft}" onkeydown="handleEdgeKey(event, ${index}, 'edgeLeft', this)" onchange="updatePieceField(${index}, 'edgeLeft', normalizeEdgeValue(this.value))" class="w-full text-center border-0 bg-transparent uppercase font-mono">
                     </td>
                     <td class="p-1 border-r border-gray-200 text-center">
-                        <input type="text" value="${item.edgeRight}" onkeydown="handleEdgeKey(event, ${index}, 'edgeRight', this)" onchange="updatePieceField(${index}, 'edgeRight', normalizeEdgeValue(this.value))" class="w-full text-center border-0 bg-transparent uppercase font-mono">
+                        <input data-field="edgeRight" type="text" value="${item.edgeRight}" onkeydown="handleEdgeKey(event, ${index}, 'edgeRight', this)" onchange="updatePieceField(${index}, 'edgeRight', normalizeEdgeValue(this.value))" class="w-full text-center border-0 bg-transparent uppercase font-mono">
                     </td>
                     <td class="p-1 border-r border-gray-200">
-                        <input type="text" value="${item.desc1}" onchange="updatePieceField(${index}, 'desc1', this.value)" class="w-full border-0 bg-transparent focus:bg-amber-50 font-medium text-slate-800">
+                        <input data-field="desc1" type="text" value="${item.desc1}" onchange="updatePieceField(${index}, 'desc1', this.value)" class="w-full border-0 bg-transparent focus:bg-amber-50 font-medium text-slate-800">
                     </td>
                     <td class="p-1 border-r border-gray-200">
-                        <input type="text" value="${item.desc2}" onchange="updatePieceField(${index}, 'desc2', this.value)" class="w-full border-0 bg-transparent focus:bg-amber-50 text-gray-600">
-                    </td>
-                    <td class="p-1 text-center">
-                        <button onclick="deletePieceRow(${index})" class="text-red-500 hover:text-red-700 p-1" title="Eliminar fila">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
+                        <input data-field="desc2" type="text" value="${item.desc2}" onchange="updatePieceField(${index}, 'desc2', this.value)" class="w-full border-0 bg-transparent focus:bg-amber-50 text-gray-600">
                     </td>
                 `;
 
@@ -970,8 +982,8 @@
 
         function readBoardSettings() {
             boardSettings.length = parseFloat(document.getElementById('board-length').value) || 2440;
-            boardSettings.width = parseFloat(document.getElementById('board-width').value) || 1830;
-            boardSettings.trim = parseFloat(document.getElementById('board-trim').value) || 10;
+            boardSettings.width = parseFloat(document.getElementById('board-width').value) || 2140;
+            boardSettings.trim = parseFloat(document.getElementById('board-trim').value) || 15;
             boardSettings.kerf = parseFloat(document.getElementById('board-kerf').value) || 5.0;
             boardSettings.material = document.getElementById('board-material').value;
             boardSettings.stockQty = parseInt(document.getElementById('board-stock-qty').value) || 50;
@@ -981,154 +993,217 @@
         }
 
         /* ==========================================================================
-           GUILLOTINE 2D PACKING OPTIMIZATION ENGINE
+           ADVANCED GUILLOTINE 2D PACKING OPTIMIZATION ENGINE (PL)
            ========================================================================== */
 
         function runOptimization() {
             readBoardSettings();
 
-            // Expand quantities into individual pieces.
             let items = [];
             let uid = 1;
             cutPieces.forEach(p => {
                 const qty = Math.max(0, parseInt(p.qty) || 0);
                 for (let i = 0; i < qty; i++) {
+                    // Asignar color aleatorio: ~80% Azul, ~20% Verde
+                    const colorType = Math.random() < 0.2 ? 'green' : 'blue';
                     items.push({
                         uid: uid++,
-                        desc1: p.desc1 || ('Pieza ' + uid), desc2: p.desc2 || '',
+                        desc1: p.desc1 || ('Pieza ' + uid),
+                        desc2: p.desc2 || '',
                         length: Math.max(1, parseFloat(p.length) || 100),
                         width: Math.max(1, parseFloat(p.width) || 100),
                         grain: parseInt(p.grain) || 0,
-                        edgeTop:p.edgeTop, edgeBot:p.edgeBot, edgeLeft:p.edgeLeft, edgeRight:p.edgeRight
+                        edgeTop: p.edgeTop, edgeBot: p.edgeBot, edgeLeft: p.edgeLeft, edgeRight: p.edgeRight,
+                        colorType: colorType
                     });
                 }
             });
 
-            const L = boardSettings.length - 2 * boardSettings.trim;
-            const W = boardSettings.width - 2 * boardSettings.trim;
+            const L = boardSettings.length - (2 * boardSettings.trim);
+            const W = boardSettings.width - (2 * boardSettings.trim);
             const kerf = Math.max(0, boardSettings.kerf);
             const stockQty = Math.max(1, boardSettings.stockQty);
 
-            // A real optimizer needs to try more than one ordering. We run several
-            // deterministic heuristics and keep the solution with the fewest boards,
-            // then the highest yield, then the smallest unusable waste.
-            const strategies = [
-                {name:'Área', score:(p)=>p.length*p.width},
-                {name:'Largo', score:(p)=>Math.max(p.length,p.width)*1000000 + p.length*p.width},
-                {name:'Ancho', score:(p)=>Math.min(p.length,p.width)*1000000 + p.length*p.width},
-                {name:'Perímetro', score:(p)=>(p.length+p.width)*1000000 + p.length*p.width},
-                {name:'Área + largo', score:(p)=>p.length*p.width*100 + Math.max(p.length,p.width)}
-            ];
-
-            function orientations(item) {
-                if (item.grain === 1) return [{w:item.length,h:item.width,isRotated:false}];
-                if (item.grain === 2) return [{w:item.width,h:item.length,isRotated:true}];
-                const a=[{w:item.length,h:item.width,isRotated:false}];
-                if (item.length !== item.width) a.push({w:item.width,h:item.length,isRotated:true});
-                return a;
+            if (items.length === 0 || L <= 0 || W <= 0) {
+                showToast('Ingrese piezas y dimensiones de plancha válidas', 'error');
+                return;
             }
 
-            function pack(order) {
-                let remaining = order.slice();
-                const boards=[];
-                let boardNum=1;
+            function getValidOrientations(item) {
+                if (item.grain === 1) {
+                    return [{ w: item.length, h: item.width, isRotated: false }];
+                }
+                if (item.grain === 2) {
+                    return [{ w: item.width, h: item.length, isRotated: true }];
+                }
+                const options = [{ w: item.length, h: item.width, isRotated: false }];
+                if (item.length !== item.width) {
+                    options.push({ w: item.width, h: item.length, isRotated: true });
+                }
+                return options;
+            }
 
-                while (remaining.length && boardNum<=stockQty) {
-                    let board={boardNum,pieces:[],retazos:[],usedArea:0,freeArea:0,yieldPercent:0,wastePercent:0,cuts:0};
-                    let free=[{x:boardSettings.trim,y:boardSettings.trim,w:L,h:W}];
-                    let next=[];
+            const heuristics = [
+                { name: 'Área Descendente', sort: (a, b) => (b.length * b.width) - (a.length * a.width) },
+                { name: 'Lado Mayor Descendente', sort: (a, b) => Math.max(b.length, b.width) - Math.max(a.length, a.width) },
+                { name: 'Perímetro Descendente', sort: (a, b) => (b.length + b.width) - (a.length + a.width) },
+                { name: 'Ancho Descendente', sort: (a, b) => Math.min(b.length, b.width) - Math.min(a.length, a.width) }
+            ];
 
-                    for (const item of remaining) {
-                        let best=null;
-                        for(let ri=0;ri<free.length;ri++) {
-                            const r=free[ri];
-                            for(const o of orientations(item)) {
-                                if(o.w <= r.w+1e-9 && o.h <= r.h+1e-9) {
-                                    const leftoverArea=r.w*r.h-o.w*o.h;
-                                    const short=Math.min(r.w-o.w,r.h-o.h);
-                                    const long=Math.max(r.w-o.w,r.h-o.h);
-                                    // Prefer tight fits; then lower fragmentation.
-                                    const fit=short*1000000 + long*1000 + leftoverArea;
-                                    if(!best || fit<best.fit) best={ri,o,fit};
+            function executeGuillotinePack(orderedItems, splitStrategy = 'SHORT_AXIS') {
+                let remaining = orderedItems.slice();
+                let boards = [];
+                let boardNum = 1;
+
+                while (remaining.length > 0 && boardNum <= stockQty) {
+                    let board = {
+                        boardNum: boardNum,
+                        pieces: [],
+                        retazos: [],
+                        usedArea: 0,
+                        freeArea: 0,
+                        yieldPercent: 0,
+                        wastePercent: 0,
+                        cuts: 0
+                    };
+
+                    let freeRects = [{
+                        x: boardSettings.trim,
+                        y: boardSettings.trim,
+                        w: L,
+                        h: W
+                    }];
+
+                    let nextRemaining = [];
+
+                    for (let item of remaining) {
+                        let bestFit = null;
+
+                        for (let rIdx = 0; rIdx < freeRects.length; rIdx++) {
+                            const rect = freeRects[rIdx];
+                            const orientations = getValidOrientations(item);
+
+                            for (let ori of orientations) {
+                                if (ori.w <= rect.w + 1e-5 && ori.h <= rect.h + 1e-5) {
+                                    const leftoverX = rect.w - ori.w;
+                                    const leftoverY = rect.h - ori.h;
+                                    const shortSide = Math.min(leftoverX, leftoverY);
+
+                                    if (!bestFit || shortSide < bestFit.shortSide) {
+                                        bestFit = {
+                                            rectIndex: rIdx,
+                                            orientation: ori,
+                                            shortSide: shortSide,
+                                            rect: rect
+                                        };
+                                    }
                                 }
                             }
                         }
-                        if(!best){ next.push(item); continue; }
 
-                        const r=free[best.ri], o=best.o;
-                        board.pieces.push({x:r.x,y:r.y,w:o.w,h:o.h,desc1:item.desc1,desc2:item.desc2,grain:item.grain,isRotated:o.isRotated,edgeTop:item.edgeTop,edgeBot:item.edgeBot,edgeLeft:item.edgeLeft,edgeRight:item.edgeRight,uid:item.uid});
-                        board.usedArea += o.w*o.h;
-                        free.splice(best.ri,1);
+                        if (bestFit) {
+                            const r = bestFit.rect;
+                            const ori = bestFit.orientation;
 
-                        // Two guillotine splits. Try both split directions and retain
-                        // the one that leaves the larger largest usable rectangle.
-                        const rw=r.w-o.w-kerf, rh=r.h-o.h-kerf;
-                        const candidates=[];
-                        if(rw>0) candidates.push([{x:r.x+o.w+kerf,y:r.y,w:rw,h:r.h},{x:r.x,y:r.y+o.h+kerf,w:o.w,h:rh}]);
-                        if(rh>0) candidates.push([{x:r.x,y:r.y+o.h+kerf,w:r.w,h:rh},{x:r.x+o.w+kerf,y:r.y,w:rw,h:o.h}]);
-                        if(candidates.length){
-                            candidates.sort((a,b)=>{
-                                const score=g=>Math.max(...g.map(q=>q.w*q.h),0)-g.reduce((z,q)=>z+((q.w<150||q.h<150)?q.w*q.h:0),0);
-                                return score(b)-score(a);
+                            board.pieces.push({
+                                x: r.x,
+                                y: r.y,
+                                w: ori.w,
+                                h: ori.h,
+                                desc1: item.desc1,
+                                desc2: item.desc2,
+                                grain: item.grain,
+                                isRotated: ori.isRotated,
+                                edgeTop: item.edgeTop,
+                                edgeBot: item.edgeBot,
+                                edgeLeft: item.edgeLeft,
+                                edgeRight: item.edgeRight,
+                                colorType: item.colorType,
+                                uid: item.uid
                             });
-                            free.push(...candidates[0].filter(q=>q.w>0&&q.h>0));
+
+                            board.usedArea += (ori.w * ori.h);
+                            freeRects.splice(bestFit.rectIndex, 1);
+
+                            const remW = r.w - ori.w - kerf;
+                            const remH = r.h - ori.h - kerf;
+
+                            let rectA, rectB;
+                            if (splitStrategy === 'SHORT_AXIS') {
+                                if (remW > remH) {
+                                    rectA = { x: r.x + ori.w + kerf, y: r.y, w: remW, h: r.h };
+                                    rectB = { x: r.x, y: r.y + ori.h + kerf, w: ori.w, h: remH };
+                                } else {
+                                    rectA = { x: r.x, y: r.y + ori.h + kerf, w: r.w, h: remH };
+                                    rectB = { x: r.x + ori.w + kerf, y: r.y, w: remW, h: ori.h };
+                                }
+                            } else {
+                                rectA = { x: r.x + ori.w + kerf, y: r.y, w: remW, h: ori.h };
+                                rectB = { x: r.x, y: r.y + ori.h + kerf, w: r.w, h: remH };
+                            }
+
+                            if (rectA && rectA.w > 1 && rectA.h > 1) freeRects.push(rectA);
+                            if (rectB && rectB.w > 1 && rectB.h > 1) freeRects.push(rectB);
+
+                        } else {
+                            nextRemaining.push(item);
                         }
                     }
 
-                    // Merge contained free rectangles to reduce fragmentation.
-                    free=free.filter((r,i,a)=>r.w>=0.1&&r.h>=0.1 && !a.some((q,j)=>j!==i&&q.x<=r.x+0.1&&q.y<=r.y+0.1&&q.x+q.w>=r.x+r.w-0.1&&q.y+q.h>=r.y+r.h-0.1));
-                    board.retazos=free.filter(r=>r.w>=150&&r.h>=150);
-                    board.freeArea=free.reduce((a,r)=>a+r.w*r.h,0);
-                    const gross=boardSettings.length*boardSettings.width;
-                    board.yieldPercent=board.usedArea/gross*100;
-                    board.wastePercent=100-board.yieldPercent;
-                    board.cuts=Math.max(0,board.pieces.length*2+board.retazos.length);
+                    board.retazos = freeRects.filter(r => r.w >= 200 && r.h >= 200);
+                    board.freeArea = freeRects.reduce((sum, r) => sum + (r.w * r.h), 0);
+
+                    const grossBoardArea = boardSettings.length * boardSettings.width;
+                    board.yieldPercent = (board.usedArea / grossBoardArea) * 100;
+                    board.wastePercent = 100 - board.yieldPercent;
+
                     boards.push(board);
-                    remaining=next;
-                    if(!board.pieces.length) break;
+                    remaining = nextRemaining;
+
+                    if (board.pieces.length === 0) break;
                     boardNum++;
                 }
-                return {boards,unplaced:remaining};
+                return { boards, unplaced: remaining };
             }
 
-            let bestResult=null;
-            for(const strategy of strategies){
-                const order=items.slice().sort((a,b)=>strategy.score(b)-strategy.score(a));
-                const result=pack(order);
-                const placed=items.length-result.unplaced.length;
-                const boardsUsed=result.boards.length;
-                const yieldTotal=items.length?result.boards.reduce((a,b)=>a+b.usedArea,0):0;
-                const remArea=result.boards.reduce((a,b)=>a+b.retazos.reduce((x,r)=>x+r.w*r.h,0),0);
-                const key=[result.unplaced.length,boardsUsed,-yieldTotal,remArea];
-                if(!bestResult || key.some((v,i)=>v!==bestResult.key[i] && v<bestResult.key[i])) bestResult={...result,key,strategy:strategy.name};
-            }
+            let bestResult = null;
+            heuristics.forEach(h => {
+                ['SHORT_AXIS', 'LONG_AXIS'].forEach(split => {
+                    const sortedItems = items.slice().sort(h.sort);
+                    const res = executeGuillotinePack(sortedItems, split);
 
-            // Local improvement: retry with pieces ordered by the best solution's
-            // board placement sizes, often recovering a better fit on the last board.
-            if(bestResult){
-                const base=items.slice().sort((a,b)=> (b.length*b.width)-(a.length*a.width));
-                const retry=pack(base.reverse());
-                const currentPlaced=items.length-bestResult.unplaced.length;
-                const retryPlaced=items.length-retry.unplaced.length;
-                const currentArea=bestResult.boards.reduce((a,b)=>a+b.usedArea,0);
-                const retryArea=retry.boards.reduce((a,b)=>a+b.usedArea,0);
-                if(retryPlaced>currentPlaced || (retryPlaced===currentPlaced && retryArea>currentArea)) bestResult={...retry,key:[retry.unplaced.length,retry.boards.length,-retryArea,0],strategy:'Mejora local'};
-            }
+                    const totalBoards = res.boards.length;
+                    const unplacedCount = res.unplaced.length;
+                    const totalUsedArea = res.boards.reduce((acc, b) => acc + b.usedArea, 0);
 
-            optimizationResult={
-                boards:bestResult?bestResult.boards:[],
-                unplaced:bestResult?bestResult.unplaced:items,
-                totalPieces:items.length,
-                placedPieces:bestResult?items.length-bestResult.unplaced.length:0,
-                strategy:bestResult?bestResult.strategy:'-'
+                    if (!bestResult) {
+                        bestResult = { ...res, totalBoards, unplacedCount, totalUsedArea };
+                    } else {
+                        if (unplacedCount < bestResult.unplacedCount) {
+                            bestResult = { ...res, totalBoards, unplacedCount, totalUsedArea };
+                        } else if (unplacedCount === bestResult.unplacedCount) {
+                            if (totalBoards < bestResult.totalBoards) {
+                                bestResult = { ...res, totalBoards, unplacedCount, totalUsedArea };
+                            } else if (totalBoards === bestResult.totalBoards && totalUsedArea > bestResult.totalUsedArea) {
+                                bestResult = { ...res, totalBoards, unplacedCount, totalUsedArea };
+                            }
+                        }
+                    }
+                });
+            });
+
+            optimizationResult = {
+                boards: bestResult ? bestResult.boards : [],
+                unplaced: bestResult ? bestResult.unplaced : items,
+                totalPieces: items.length,
+                placedPieces: bestResult ? (items.length - bestResult.unplaced.length) : 0
             };
-            activeBoardIndex=0;
+
+            activeBoardIndex = 0;
             updateSubBarTabs();
 
-            // Refresh existing metrics/rendering used by the original interface.
-            if(typeof renderSolutionCanvas==='function') renderSolutionCanvas();
-            if(typeof renderSolutionMetrics==='function') renderSolutionMetrics();
-            if(typeof renderReport==='function') renderReport();
+            if (typeof renderSolutionCanvas === 'function') renderSolutionCanvas();
+            if (typeof renderReport === 'function') renderReport();
         }
 
         function updateSubBarTabs() {
@@ -1184,11 +1259,9 @@
             const activeBoard = optimizationResult.boards[activeBoardIndex];
             const ctx = canvas.getContext('2d');
 
-            // Viewport dimensions
             const vpWidth = viewport.clientWidth || 800;
             const vpHeight = viewport.clientHeight || 600;
 
-            // Compute scaling factor to fit board into viewport with padding
             const padding = 60;
             const scaleX = (vpWidth - padding) / boardSettings.length;
             const scaleY = (vpHeight - padding) / boardSettings.width;
@@ -1200,19 +1273,36 @@
             canvas.width = canvasW;
             canvas.height = canvasH;
 
-            // Apply Pan Translation
             const holder = document.getElementById('board-canvas-holder');
             holder.style.transform = `translate(${panOffset.x}px, ${panOffset.y}px)`;
 
-            // Clear Canvas Background (Board perimeter margin / waste area)
-            // Sobrantes: gris con puntitos / rayado (como el sistema original)
-            const hp = document.createElement('canvas'); hp.width = 8; hp.height = 8;
-            const hc = hp.getContext('2d');
-            hc.fillStyle = '#8a8d92'; hc.fillRect(0, 0, 8, 8);
-            hc.strokeStyle = '#2b2d31'; hc.lineWidth = 1.6;
-            hc.beginPath(); hc.moveTo(-2, 10); hc.lineTo(10, -2); hc.moveTo(-2, 2); hc.lineTo(2, -2); hc.moveTo(6, 10); hc.lineTo(10, 6); hc.stroke();
-            hc.fillStyle = '#d0d2d6'; hc.fillRect(1, 1, 1, 1); hc.fillRect(5, 5, 1, 1);
-            ctx.fillStyle = ctx.createPattern(hp, 'repeat');
+            // CREAR PATRÓN DE RAYAS DIAGONALES PARA DESPERDICIO (Merma / Retazos pequeños)
+            const diagCanvas = document.createElement('canvas');
+            diagCanvas.width = 16; diagCanvas.height = 16;
+            const dCtx = diagCanvas.getContext('2d');
+            dCtx.fillStyle = '#000000'; // Fondo negro
+            dCtx.fillRect(0, 0, 16, 16);
+            dCtx.strokeStyle = '#333333'; // Líneas diagonales sutiles sobre negro
+            dCtx.lineWidth = 1.5;
+            dCtx.beginPath();
+            dCtx.moveTo(-4, 4); dCtx.lineTo(12, 20);
+            dCtx.moveTo(4, -4); dCtx.lineTo(20, 12);
+            dCtx.stroke();
+            const diagPattern = ctx.createPattern(diagCanvas, 'repeat');
+
+            // CREAR PATRÓN DE MALLA / CUADRÍCULA BLANCA PARA RETAZOS GRANDES
+            const meshCanvas = document.createElement('canvas');
+            meshCanvas.width = 16; meshCanvas.height = 16;
+            const mCtx = meshCanvas.getContext('2d');
+            mCtx.fillStyle = '#000000'; // Fondo negro
+            mCtx.fillRect(0, 0, 16, 16);
+            mCtx.strokeStyle = 'rgba(255, 255, 255, 0.30)'; // Malla blanca más sutil y transparente
+            mCtx.lineWidth = 0.55;
+            mCtx.strokeRect(0, 0, 16, 16);
+            const meshPattern = ctx.createPattern(meshCanvas, 'repeat');
+
+            // Rellenar fondo del tablero con el patrón de desperdicio (Negro con líneas diagonales)
+            ctx.fillStyle = diagPattern;
             ctx.fillRect(0, 0, canvasW, canvasH);
 
             // Draw Board Perimeter Rim
@@ -1223,61 +1313,59 @@
             // Draw Trim Area (Refilo)
             const trimPx = boardSettings.trim * baseScale;
             if (trimPx > 0) {
-                ctx.strokeStyle = '#d1d5db';
-                ctx.setLineDash([4, 3]);
+                ctx.strokeStyle = '#ef4444';
+                ctx.setLineDash([4, 4]);
                 ctx.lineWidth = 1;
                 ctx.strokeRect(trimPx, trimPx, canvasW - (2 * trimPx), canvasH - (2 * trimPx));
                 ctx.setLineDash([]);
             }
 
-            // 1. RENDER RETAZOS (DARK FOREST GREEN WITH MINT GREEN TEXT)
-            // EXACT MATCH TO REFERENCE IMAGE: #133e2c fill, #10b981 border, #86efac text
+            // 1. RENDER RETAZOS GRANDES (Negro con mallas blancas)
             activeBoard.retazos.forEach(r => {
                 const rx = r.x * baseScale;
                 const ry = r.y * baseScale;
                 const rw = r.w * baseScale;
                 const rh = r.h * baseScale;
 
-                ctx.fillStyle = '#1b8a1b';
+                ctx.fillStyle = meshPattern;
                 ctx.fillRect(rx, ry, rw, rh);
 
-                ctx.strokeStyle = '#e5e7eb';
-                ctx.lineWidth = 1;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)'; // Borde del retazo menos intenso
+                ctx.lineWidth = 0.7;
                 ctx.strokeRect(rx, ry, rw, rh);
 
-                // Draw Text inside Retazo (Top-left aligned)
-                if (rw > 30 && rh > 20) {
+                if (rw > 35 && rh > 20) {
                     ctx.fillStyle = '#ffffff';
                     ctx.font = 'bold ' + Math.max(10, Math.min(12, rw / 10)) + 'px Segoe UI, sans-serif';
                     ctx.textAlign = 'left';
                     ctx.textBaseline = 'top';
-
-                    const text = `Retazo: ${Math.round(r.w)}×${Math.round(r.h)}`;
-                    ctx.fillText(text, rx + 6, ry + 6);
+                    ctx.fillText(`Retazo: ${Math.round(r.w)}×${Math.round(r.h)}`, rx + 6, ry + 6);
                 }
             });
 
-            // 2. RENDER CUT PIECES (RICH TERRACOTTA ORANGE WITH BOLD WHITE TEXT)
-            // EXACT MATCH TO REFERENCE IMAGE: #bd5c18 fill, #f97316 border
+            // 2. RENDER PIEZAS DE CORTE (Alternadas entre Azul y Verde)
             activeBoard.pieces.forEach(p => {
                 const px = p.x * baseScale;
                 const py = p.y * baseScale;
                 const pw = p.w * baseScale;
                 const ph = p.h * baseScale;
 
-                // Terracotta Orange Fill
-                ctx.fillStyle = '#0b1a8f';
-                ctx.fillRect(px, py, pw, ph);
+                // Color según asignación (~80% Azul, ~20% Verde)
+                if (p.colorType === 'green') {
+                    ctx.fillStyle = '#15803d'; // Verde oscuro industrial
+                    ctx.strokeStyle = '#22c55e'; // Borde verde claro
+                } else {
+                    ctx.fillStyle = '#1d4ed8'; // Azul industrial
+                    ctx.strokeStyle = '#3b82f6'; // Borde azul claro
+                }
 
-                // Fine Orange Border
-                ctx.strokeStyle = '#e5e7eb';
+                ctx.fillRect(px, py, pw, ph);
                 ctx.lineWidth = 1.2;
                 ctx.strokeRect(px, py, pw, ph);
 
-                // Draw horizontal subtle dashed line through middle (as in reference image!)
-                if (false) {
+                if (ph > 30) {
                     ctx.beginPath();
-                    ctx.strokeStyle = '#f9731630';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
                     ctx.setLineDash([3, 3]);
                     ctx.moveTo(px, py + ph / 2);
                     ctx.lineTo(px + pw, py + ph / 2);
@@ -1285,23 +1373,19 @@
                     ctx.setLineDash([]);
                 }
 
-                // Render Piece Labels Top-Left Aligned
                 if (pw > 25 && ph > 20) {
                     ctx.save();
-                    // Clip text inside piece rectangle
                     ctx.beginPath();
                     ctx.rect(px + 4, py + 4, pw - 8, ph - 8);
                     ctx.clip();
 
-                    // Line 1: Description in BOLD WHITE text
                     ctx.fillStyle = '#ffffff';
                     ctx.font = 'bold ' + Math.max(11, Math.min(13, pw / 12)) + 'px Segoe UI, sans-serif';
                     ctx.textAlign = 'left';
                     ctx.textBaseline = 'top';
                     ctx.fillText(p.desc1, px + 6, py + 6);
 
-                    // Line 2: Dimension text in light orange/white
-                    ctx.fillStyle = '#dbe4ff';
+                    ctx.fillStyle = '#fde047'; // Texto de dimensiones en amarillo legible
                     ctx.font = 'normal ' + Math.max(10, Math.min(11, pw / 14)) + 'px monospace';
                     ctx.fillText(`${Math.round(p.w)}×${Math.round(p.h)} mm`, px + 6, py + 22);
 
@@ -1309,7 +1393,6 @@
                 }
             });
 
-            // Setup Tooltip Mouse Hover Handlers
             setupCanvasHoverTooltip(canvas, activeBoard, baseScale);
         }
 
@@ -1420,7 +1503,6 @@
             document.getElementById('rep-kpi-waste').innerText = avgWaste + '%';
             document.getElementById('rep-kpi-placed').innerText = `${optimizationResult.placedPieces} / ${optimizationResult.totalPieces}`;
 
-            // Detailed Breakdown List
             const listContainer = document.getElementById('report-boards-list');
             listContainer.innerHTML = '';
 
@@ -1449,7 +1531,6 @@
                 listContainer.appendChild(div);
             });
 
-            // Unplaced pieces warning
             const unplacedBox = document.getElementById('report-unplaced-box');
             const unplacedList = document.getElementById('report-unplaced-list');
 
@@ -1499,7 +1580,6 @@
                     if (data.boardSettings) boardSettings = data.boardSettings;
                     if (data.cutPieces) cutPieces = data.cutPieces;
 
-                    // Update UI input controls
                     document.getElementById('board-length').value = boardSettings.length;
                     document.getElementById('board-width').value = boardSettings.width;
                     document.getElementById('board-trim').value = boardSettings.trim;
